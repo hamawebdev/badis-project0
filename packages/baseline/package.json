@@ -1,0 +1,15 @@
+{
+  "name": "@guardian/baseline",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Personal cardiac-baseline learning. Pure functions over a window of Samples that produce a Baseline record and a per-Sample BaselineDelta. v0 sketch — full design lives in documents/algorithm-research-plan.md.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "type-check": "tsc --noemit -p ."
+  },
+  "dependencies": {
+    "@guardian/domain": "workspace:*"
+  },
+  "license": "UNLICENSED"
+}

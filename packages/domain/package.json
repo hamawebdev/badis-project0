@@ -1,0 +1,15 @@
+{
+  "name": "@guardian/domain",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Vital-signs types, units, plausibility ranges, and Zod validators. Single source of truth for what a Sample contains and what counts as valid. No I/O, no platform imports.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "type-check": "tsc --noemit -p ."
+  },
+  "dependencies": {
+    "zod": "^4.3.5"
+  },
+  "license": "UNLICENSED"
+}

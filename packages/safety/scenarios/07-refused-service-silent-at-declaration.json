@@ -1,0 +1,26 @@
+{
+  "name": "refused-service-silent-at-declaration",
+  "description": "Foreground service heartbeat has been silent for longer than maxServiceSilenceMs at the moment the event is declared. Lifecycle refuses immediately with refused-service-silent; cancel window never opens.",
+  "config": {
+    "cancelWindowMs": 10000,
+    "perTierTimeoutMs": 30000,
+    "tiers": [
+      { "kind": "contact", "index": 0, "number": "+15550100" }
+    ]
+  },
+  "snapshot": {
+    "now": 1000000,
+    "permissionGranted": true,
+    "locale": { "resolved": true, "publicEmergencyNumber": "112" },
+    "lastServiceHeartbeatAt": 980000,
+    "maxServiceSilenceMs": 5000
+  },
+  "events": [
+    { "type": "criticalEventDeclared", "eventId": "evt-1", "at": 1000000 }
+  ],
+  "expected": {
+    "finalPhase": "done",
+    "finalReason": "refused-service-silent",
+    "effectKinds": ["resolveDone"]
+  }
+}

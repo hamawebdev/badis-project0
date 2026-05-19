@@ -1,0 +1,7 @@
+packages:
+  - "packages/*"
+  - "tools/*"
+  # apps/* is reserved for E1.1b (the physical move of the Expo app from the repo root into
+  # apps/mobile/). Pattern is listed in advance so the workspace yaml does not need to change
+  # when the move lands.
+  - "apps/*"

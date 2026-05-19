@@ -1,0 +1,19 @@
+{
+  "name": "@guardian/signal-bench",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Headless replay tool: encode a scenario into wire frames, optionally fault-inject, decode through @guardian/telemetry, emit a report. Seed of the validation harness (ticket E2.3).",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "bin": {
+    "guardian-signal-bench": "src/cli.ts"
+  },
+  "scripts": {
+    "type-check": "tsc --noemit -p ."
+  },
+  "dependencies": {
+    "@guardian/domain": "workspace:*",
+    "@guardian/telemetry": "workspace:*"
+  },
+  "license": "UNLICENSED"
+}

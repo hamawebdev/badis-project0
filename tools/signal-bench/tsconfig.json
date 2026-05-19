@@ -1,0 +1,30 @@
+{
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "./src",
+    "outDir": "./dist",
+    "composite": true,
+    "declaration": true,
+    "noEmit": false,
+    "checkJs": false,
+    "types": [
+      "node"
+    ],
+    "paths": {
+      "@guardian/domain": [
+        "../../packages/domain/src/index.ts"
+      ],
+      "@guardian/telemetry": [
+        "../../packages/telemetry/src/index.ts"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "__tests__/**/*.ts"
+  ],
+  "exclude": [
+    "dist",
+    "node_modules"
+  ]
+}

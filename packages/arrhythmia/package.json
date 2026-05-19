@@ -1,0 +1,16 @@
+{
+  "name": "@guardian/arrhythmia",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Critical-event detection. v0 is a rule-based MVP detector (no model); v1 (ticket E2.2) replaces it with the LiteRT classifier per documents/algorithm-research-plan.md. Pure functions; no I/O; no platform imports.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "type-check": "tsc --noemit -p ."
+  },
+  "dependencies": {
+    "@guardian/baseline": "workspace:*",
+    "@guardian/domain": "workspace:*"
+  },
+  "license": "UNLICENSED"
+}

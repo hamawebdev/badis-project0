@@ -1,0 +1,16 @@
+{
+  "name": "@guardian/telemetry",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Wire-frame schema, encoder, decoder, and frame→Sample conversion for the Guardian AI telemetry stream. The single source of truth for the binary contract (TD-003).",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "type-check": "tsc --noemit -p ."
+  },
+  "dependencies": {
+    "@guardian/domain": "workspace:*",
+    "zod": "^4.3.5"
+  },
+  "license": "UNLICENSED"
+}

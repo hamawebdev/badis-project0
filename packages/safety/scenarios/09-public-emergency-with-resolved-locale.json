@@ -1,0 +1,28 @@
+{
+  "name": "public-emergency-with-resolved-locale",
+  "description": "Single-tier configuration (public-emergency only) with locale resolved. Cancel window elapses, public-emergency tier is dialled, dial answered. Counterpoint to scenario 04 which has unresolved locale.",
+  "config": {
+    "cancelWindowMs": 10000,
+    "perTierTimeoutMs": 30000,
+    "tiers": [
+      { "kind": "public-emergency" }
+    ]
+  },
+  "snapshot": {
+    "now": 1000000,
+    "permissionGranted": true,
+    "locale": { "resolved": true, "publicEmergencyNumber": "112" },
+    "lastServiceHeartbeatAt": 1000000,
+    "maxServiceSilenceMs": 5000
+  },
+  "events": [
+    { "type": "criticalEventDeclared", "eventId": "evt-1", "at": 1000000 },
+    { "type": "cancelWindowElapsed", "at": 1010000 },
+    { "type": "tierAnswered", "at": 1015000 }
+  ],
+  "expected": {
+    "finalPhase": "done",
+    "finalReason": "connected",
+    "effectKinds": ["beginCancelWindow", "startDial", "resolveDone"]
+  }
+}

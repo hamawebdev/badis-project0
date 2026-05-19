@@ -1,0 +1,28 @@
+{
+  "name": "user-cancels",
+  "description": "Declare event, user presses cancel before the window elapses, done(cancelled-by-user). No dial of any tier.",
+  "config": {
+    "cancelWindowMs": 10000,
+    "perTierTimeoutMs": 30000,
+    "tiers": [
+      { "kind": "contact", "index": 0, "number": "+15550100" },
+      { "kind": "public-emergency" }
+    ]
+  },
+  "snapshot": {
+    "now": 1000000,
+    "permissionGranted": true,
+    "locale": { "resolved": true, "publicEmergencyNumber": "112" },
+    "lastServiceHeartbeatAt": 1000000,
+    "maxServiceSilenceMs": 5000
+  },
+  "events": [
+    { "type": "criticalEventDeclared", "eventId": "evt-1", "at": 1000000 },
+    { "type": "userCancel", "at": 1003000 }
+  ],
+  "expected": {
+    "finalPhase": "done",
+    "finalReason": "cancelled-by-user",
+    "effectKinds": ["beginCancelWindow", "resolveDone"]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "locale-unknown-refusal-at-public-emergency-tier",
+  "description": "Two personal contacts both unanswered; locale is unresolved; the public-emergency tier is refused with refused-locale-unknown. Demonstrates the fail-closed rule (TD-007).",
+  "config": {
+    "cancelWindowMs": 10000,
+    "perTierTimeoutMs": 30000,
+    "tiers": [
+      { "kind": "contact", "index": 0, "number": "+15550100" },
+      { "kind": "contact", "index": 1, "number": "+15550101" },
+      { "kind": "public-emergency" }
+    ]
+  },
+  "snapshot": {
+    "now": 1000000,
+    "permissionGranted": true,
+    "locale": { "resolved": false },
+    "lastServiceHeartbeatAt": 1000000,
+    "maxServiceSilenceMs": 5000
+  },
+  "events": [
+    { "type": "criticalEventDeclared", "eventId": "evt-1", "at": 1000000 },
+    { "type": "cancelWindowElapsed", "at": 1010000 },
+    { "type": "tierUnanswered", "at": 1040000 },
+    { "type": "tierUnanswered", "at": 1070000 }
+  ],
+  "expected": {
+    "finalPhase": "done",
+    "finalReason": "refused-locale-unknown",
+    "effectKinds": [
+      "beginCancelWindow",
+      "startDial",
+      "startDial",
+      "resolveDone"
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "example-resting-stable",
+  "description": "Ten seconds of nominally resting telemetry at 1 Hz with realistic vital-sign values. No faults injected. Used to sanity-check the bench end-to-end.",
+  "provenance": "prototype",
+  "steps": [
+    { "deviceTsMs": 1000, "hr": 68, "hrv": 42, "spo2": 98, "qrs": 88, "sd1": 20, "sd2": 60, "apEnRaw": 950, "motion": 12, "ecgRaw": 320 },
+    { "deviceTsMs": 2000, "hr": 69, "hrv": 44, "spo2": 98, "qrs": 90, "sd1": 22, "sd2": 62, "apEnRaw": 970, "motion": 14, "ecgRaw": 350 },
+    { "deviceTsMs": 3000, "hr": 70, "hrv": 45, "spo2": 97, "qrs": 92, "sd1": 23, "sd2": 65, "apEnRaw": 1000, "motion": 16, "ecgRaw": 380 },
+    { "deviceTsMs": 4000, "hr": 71, "hrv": 47, "spo2": 98, "qrs": 91, "sd1": 24, "sd2": 66, "apEnRaw": 1020, "motion": 13, "ecgRaw": 360 },
+    { "deviceTsMs": 5000, "hr": 70, "hrv": 46, "spo2": 98, "qrs": 90, "sd1": 23, "sd2": 64, "apEnRaw": 990, "motion": 15, "ecgRaw": 340 },
+    { "deviceTsMs": 6000, "hr": 69, "hrv": 44, "spo2": 98, "qrs": 89, "sd1": 22, "sd2": 62, "apEnRaw": 970, "motion": 11, "ecgRaw": 330 },
+    { "deviceTsMs": 7000, "hr": 68, "hrv": 43, "spo2": 99, "qrs": 90, "sd1": 21, "sd2": 61, "apEnRaw": 960, "motion": 10, "ecgRaw": 310 },
+    { "deviceTsMs": 8000, "hr": 67, "hrv": 42, "spo2": 99, "qrs": 90, "sd1": 21, "sd2": 60, "apEnRaw": 950, "motion": 12, "ecgRaw": 320 },
+    { "deviceTsMs": 9000, "hr": 68, "hrv": 43, "spo2": 98, "qrs": 91, "sd1": 22, "sd2": 62, "apEnRaw": 970, "motion": 13, "ecgRaw": 330 },
+    { "deviceTsMs": 10000, "hr": 69, "hrv": 44, "spo2": 98, "qrs": 90, "sd1": 22, "sd2": 63, "apEnRaw": 980, "motion": 14, "ecgRaw": 340 }
+  ]
+}

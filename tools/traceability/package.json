@@ -1,0 +1,15 @@
+{
+  "name": "@guardian/traceability",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Scans source for @req / @hazard tags, cross-references with documents/risk-register.md, and emits the traceability matrix required by engineering-rules.md §2.",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "bin": {
+    "guardian-traceability": "src/cli.ts"
+  },
+  "scripts": {
+    "type-check": "tsc --noemit -p ."
+  },
+  "license": "UNLICENSED"
+}

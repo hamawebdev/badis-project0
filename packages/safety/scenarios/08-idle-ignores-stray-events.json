@@ -1,0 +1,30 @@
+{
+  "name": "idle-ignores-stray-events",
+  "description": "While the state machine is idle, any event that is not criticalEventDeclared is silently ignored (no state change, no effects). This matches the dialler's tolerance for late or duplicate native callbacks.",
+  "config": {
+    "cancelWindowMs": 10000,
+    "perTierTimeoutMs": 30000,
+    "tiers": [
+      { "kind": "contact", "index": 0, "number": "+15550100" }
+    ]
+  },
+  "snapshot": {
+    "now": 1000000,
+    "permissionGranted": true,
+    "locale": { "resolved": true, "publicEmergencyNumber": "112" },
+    "lastServiceHeartbeatAt": 1000000,
+    "maxServiceSilenceMs": 5000
+  },
+  "events": [
+    { "type": "userCancel", "at": 1000000 },
+    { "type": "cancelWindowElapsed", "at": 1000100 },
+    { "type": "tierAnswered", "at": 1000200 },
+    { "type": "tierUnanswered", "at": 1000300 },
+    { "type": "tierTimeout", "at": 1000400 },
+    { "type": "permissionRevoked", "at": 1000500 }
+  ],
+  "expected": {
+    "finalPhase": "idle",
+    "effectKinds": []
+  }
+}

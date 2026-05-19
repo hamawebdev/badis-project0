@@ -1,0 +1,24 @@
+{
+  "name": "refused-no-tiers",
+  "description": "Critical event declared but no tiers are configured (empty contacts, no public-emergency tier). Lifecycle is refused immediately with refused-no-tiers; no cancel window is opened.",
+  "config": {
+    "cancelWindowMs": 10000,
+    "perTierTimeoutMs": 30000,
+    "tiers": []
+  },
+  "snapshot": {
+    "now": 1000000,
+    "permissionGranted": true,
+    "locale": { "resolved": true, "publicEmergencyNumber": "112" },
+    "lastServiceHeartbeatAt": 1000000,
+    "maxServiceSilenceMs": 5000
+  },
+  "events": [
+    { "type": "criticalEventDeclared", "eventId": "evt-1", "at": 1000000 }
+  ],
+  "expected": {
+    "finalPhase": "done",
+    "finalReason": "refused-no-tiers",
+    "effectKinds": ["resolveDone"]
+  }
+}
